@@ -2,7 +2,7 @@ import { buildApp } from '@/app.js';
 import { config } from '@/config/env.js';
 import { pool } from '@/db/pool.js';
 
-const app = buildApp();
+const app = await buildApp();
 
 async function shutdown(signal: string) {
   app.log.info(`Recebido ${signal}, encerrando...`);

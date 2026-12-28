@@ -65,8 +65,8 @@ describe('token de acesso', () => {
 });
 
 describe('proteção de rotas', () => {
-  function appComRotas() {
-    const app = buildApp();
+  async function appComRotas() {
+    const app = await buildApp();
     app.get('/_teste/privada', { onRequest: authenticate }, async (request) => ({
       userId: request.auth?.userId,
     }));
@@ -75,7 +75,7 @@ describe('proteção de rotas', () => {
   }
 
   it('sem token devolve 401 no formato padrão', async () => {
-    const app = appComRotas();
+    const app = await appComRotas();
 
     const res = await app.inject({ method: 'GET', url: '/_teste/privada' });
 
@@ -86,7 +86,7 @@ describe('proteção de rotas', () => {
   });
 
   it('com token válido entra e sabe quem é o jogador', async () => {
-    const app = appComRotas();
+    const app = await appComRotas();
     const token = await signAccessToken({ userId: 'u-42', role: 'player' });
 
     const res = await app.inject({
@@ -102,7 +102,7 @@ describe('proteção de rotas', () => {
   });
 
   it('jogador comum não acessa rota de admin (403), admin acessa', async () => {
-    const app = appComRotas();
+    const app = await appComRotas();
     const jogador = await signAccessToken({ userId: 'u-1', role: 'player' });
     const admin = await signAccessToken({ userId: 'u-2', role: 'admin' });
 
@@ -126,7 +126,7 @@ describe('proteção de rotas', () => {
 
 describe('cabeçalhos', () => {
   it('toda resposta devolve x-request-id e impede cache', async () => {
-    const app = buildApp();
+    const app = await buildApp();
 
     const res = await app.inject({
       method: 'GET',

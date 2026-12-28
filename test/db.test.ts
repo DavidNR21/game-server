@@ -13,7 +13,7 @@ describe('banco de dados', () => {
   });
 
   it('GET /health/db responde ok', async () => {
-    const app = buildApp();
+    const app = await buildApp();
 
     const res = await app.inject({ method: 'GET', url: '/health/db' });
 

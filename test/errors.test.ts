@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { buildApp } from '@/app.js';
 import { conflict } from '@/errors/app-error.js';
+import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 
 describe('tratamento padrão de erros', () => {
   it('rota inexistente devolve 404 no formato padrão', async () => {
-    const app = buildApp();
+    const app = await buildApp();
 
     const res = await app.inject({ method: 'GET', url: '/nao-existe' });
 
@@ -17,7 +18,7 @@ describe('tratamento padrão de erros', () => {
   });
 
   it('AppError vira a resposta com o código e o status definidos', async () => {
-    const app = buildApp();
+    const app = await buildApp();
     app.get('/_teste/conflito', async () => {
       throw conflict('USERNAME_TAKEN', 'Esse nome de usuário já existe.');
     });
@@ -32,7 +33,7 @@ describe('tratamento padrão de erros', () => {
   });
 
   it('dados inválidos (Zod) viram 400 com a lista de campos', async () => {
-    const app = buildApp();
+    const app = await buildApp();
     const schema = z.object({ username: z.string().min(3) });
     app.post('/_teste/validacao', async (request) => schema.parse(request.body));
 
@@ -49,8 +50,37 @@ describe('tratamento padrão de erros', () => {
     await app.close();
   });
 
+    it('schema da rota valida o body e devolve 400 com os campos errados', async () => {
+    const app = await buildApp();
+    app
+      .withTypeProvider<ZodTypeProvider>()
+      .post(
+        '/_teste/schema',
+        { schema: { body: z.object({ username: z.string().min(3) }) } },
+        async (request) => ({ username: request.body.username }),
+      );
+
+    const invalido = await app.inject({
+      method: 'POST',
+      url: '/_teste/schema',
+      payload: { username: 'a' },
+    });
+    const valido = await app.inject({
+      method: 'POST',
+      url: '/_teste/schema',
+      payload: { username: 'david' },
+    });
+
+    expect(invalido.statusCode).toBe(400);
+    expect(invalido.json().error.code).toBe('VALIDATION_ERROR');
+    expect(invalido.json().error.details[0].field).toBe('username');
+    expect(valido.statusCode).toBe(200);
+
+    await app.close();
+  });
+
   it('JSON inválido devolve 400 no formato padrão', async () => {
-    const app = buildApp();
+    const app = await buildApp();
     app.post('/_teste/json', async () => ({ ok: true }));
 
     const res = await app.inject({
@@ -67,7 +97,7 @@ describe('tratamento padrão de erros', () => {
   });
 
   it('corpo acima do limite devolve 413', async () => {
-    const app = buildApp();
+    const app = await buildApp();
     app.post('/_teste/grande', async () => ({ ok: true }));
 
     const res = await app.inject({
@@ -83,7 +113,7 @@ describe('tratamento padrão de erros', () => {
   });
 
   it('erro inesperado devolve 500 sem vazar a causa', async () => {
-    const app = buildApp();
+    const app = await buildApp();
     app.get('/_teste/bug', async () => {
       throw new Error('senha-do-banco-vazou');
     });

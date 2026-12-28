@@ -1,15 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
+import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { config } from '@/config/env.js';
 import { healthController } from '@/controller/health.controller.js'
 import { errorHandler, notFoundHandler } from '@/errors/error-handler.js';
+import { registerDocs } from '@/plugins/docs.js';
 
-export function buildApp() {
+
+export async function buildApp() {
   const app = Fastify({
     logger: {
       level: config.LOG_LEVEL,
-      // Nunca escrever segredos nos logs.
       redact: {
         paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.token'],
         censor: '[REDACTED]',
@@ -30,8 +32,17 @@ export function buildApp() {
     reply.header('x-content-type-options', 'nosniff');
   });
 
+  // Os schemas Zod das rotas validam a entrada e filtram a saída.
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler(notFoundHandler);
+
+  // A documentação precisa ser registrada ANTES das rotas, para enxergá-las.
+  if (config.DOCS_ENABLED) {
+    await registerDocs(app);
+  }
 
   // Limite geral de requisições por IP. Rotas sensíveis (login, pull) terão limites próprios.
   if (config.RATE_LIMIT_ENABLED) {

@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { ZodError } from 'zod';
 import { AppError } from './app-error.js';
+import { hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod';
 
 // Formato ÚNICO de erro de toda a API:
 // { "error": { "code": "...", "message": "...", "details": ..., "requestId": "..." } }
@@ -50,6 +51,15 @@ export function errorHandler(error: unknown, request: FastifyRequest, reply: Fas
     const details = error.issues.map((issue) => ({
       field: issue.path.join('.'),
       message: issue.message,
+    }));
+    return send(reply, request, 400, 'VALIDATION_ERROR', 'Dados inválidos.', details);
+  }
+
+    // Erros de validação do "schema" da rota (body, query ou params).
+  if (hasZodFastifySchemaValidationErrors(error)) {
+    const details = error.validation.map((item) => ({
+      field: item.instancePath.replace(/^\//, '').replaceAll('/', '.'),
+      message: item.message ?? 'Valor inválido.',
     }));
     return send(reply, request, 400, 'VALIDATION_ERROR', 'Dados inválidos.', details);
   }
