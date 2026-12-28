@@ -30,6 +30,7 @@ export default defineConfig({
       DATABASE_URL: testDatabaseUrl,
       JWT_SECRET: 'segredo-somente-para-testes-0123456789abcdef',
       RATE_LIMIT_ENABLED: 'false',
+      LOG_LEVEL: 'silent',
     },
     // Os testes compartilham o mesmo banco, então rodam um arquivo por vez.
     fileParallelism: false,
