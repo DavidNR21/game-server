@@ -1,0 +1,31 @@
+
+{
+  "_aviso": "Valores PROVISÓRIOS tirados do molde da equipe. Ajustar quando as regras forem fechadas.",
+  "account": {
+    "startingStamina": 100,
+    "maxStamina": 240,
+    "friendsLimit": 30
+  },
+  "starterRewards": [
+    { "type": "CURRENCY", "id": "COIN", "amount": 1000 }
+  ],
+  "inventory": {
+    "capacity": 2000,
+    "countsOnly": ["WEAPON", "RELIC"]
+  },
+  "progression": {
+    "maxItemLevel": 100,
+    "maxConstellation": 6,
+    "maxTalentLevel": 15,
+    "maxRefinement": 5
+  },
+  "gacha": {
+    "pullCost": { "currency": "GEM", "amount": 160 },
+    "pity": { "hard": 90, "soft": 60 },
+    "guaranteedMinRarityPerTen": 4,
+    "beginnerBannerPulls": 50
+  },
+  "trade": {
+    "lockHoursAfterObtained": 24
+  }
+}

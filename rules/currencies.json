@@ -1,0 +1,12 @@
+
+{
+  "_aviso": "Os ids ficam fixos no banco; os nomes são PLACEHOLDERS e podem mudar a qualquer momento.",
+  "currencies": [
+    { "id": "COIN", "name": "Grana" },
+    { "id": "GEM", "name": "Gema (placeholder)" },
+    { "id": "TICKET_LIMITED", "name": "Ticket limitado (placeholder)" },
+    { "id": "TICKET_STANDARD", "name": "Ticket padrão (placeholder)" },
+    { "id": "SHARD_RARE", "name": "Fragmento raro (placeholder)" },
+    { "id": "SHARD_COMMON", "name": "Fragmento comum (placeholder)" }
+  ]
+}

@@ -6,7 +6,8 @@ import { config } from '@/config/env.js';
 import { healthController } from '@/controller/health.controller.js'
 import { errorHandler, notFoundHandler } from '@/errors/error-handler.js';
 import { registerDocs } from '@/plugins/docs.js';
-
+import { accountController } from '@/controller/account.controller.js'
+import { authController } from '@/controller/auth.controller.js'
 
 export async function buildApp() {
   const app = Fastify({
@@ -50,6 +51,8 @@ export async function buildApp() {
   }
 
   app.register(healthController);
+  app.register(authController, { prefix: '/v1/auth' });
+  app.register(accountController, { prefix: '/v1' });
 
   return app;
 }

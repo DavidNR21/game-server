@@ -26,6 +26,8 @@ export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
     // Os testes usam SEMPRE o banco de testes, nunca o de desenvolvimento.
+    // Zera e prepara o banco de testes antes de tudo.
+    globalSetup: ['test/global-setup.ts'],
     env: {
       DATABASE_URL: testDatabaseUrl,
       JWT_SECRET: 'segredo-somente-para-testes-0123456789abcdef',

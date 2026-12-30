@@ -13,6 +13,9 @@ pool.on('error', (err) => {
 
 export type Tx = PoolClient
 
+// Aceita tanto o pool (consulta avulsa) quanto uma transação em andamento.
+export type Db = Pool | PoolClient;
+
 // Executa várias operações como uma única transação:
 // se qualquer uma falhar, nada é gravado.
 export async function withTx<T>(fn: (client: Tx) => Promise<T>): Promise<T> {

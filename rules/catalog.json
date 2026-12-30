@@ -1,0 +1,18 @@
+
+{
+  "_aviso": "Itens de EXEMPLO para teste. Substituir pelo catálogo real. O campo eventEndsAt é opcional.",
+  "items": [
+    { "id": "CHAR_001", "name": "Personagem de teste A", "type": "CHARACTER", "rarity": 5, "tradable": false },
+    { "id": "CHAR_002", "name": "Personagem de teste B", "type": "CHARACTER", "rarity": 4, "tradable": false },
+    { "id": "WEAP_PISTOL_01", "name": "Pistola de teste", "type": "WEAPON", "rarity": 4, "tradable": true },
+    { "id": "WEAP_SWORD_01", "name": "Espada de teste", "type": "WEAPON", "rarity": 3, "tradable": true },
+    { "id": "WEAP_BRACELET_01", "name": "Bracelete de teste", "type": "WEAPON", "rarity": 3, "tradable": true },
+    { "id": "RELIC_01", "name": "Relíquia de teste", "type": "RELIC", "rarity": 4, "tradable": false },
+    { "id": "ENH_BOSS_01", "name": "Material de chefe de teste", "type": "ENHANCEMENT", "rarity": 4, "tradable": false },
+    { "id": "FOOD_01", "name": "Comida de teste", "type": "FOOD", "rarity": 1, "tradable": false },
+    { "id": "NATURE_01", "name": "Item de natureza de teste", "type": "NATURE", "rarity": 1, "tradable": false },
+    { "id": "MAT_01", "name": "Material de teste", "type": "MATERIAL", "rarity": 1, "tradable": false },
+    { "id": "QUEST_01", "name": "Item de missão de teste", "type": "QUEST", "rarity": 1, "tradable": false },
+    { "id": "EVENT_01", "name": "Item de evento de teste", "type": "QUEST", "rarity": 2, "tradable": false, "eventEndsAt": "2027-03-01T00:00:00Z" }
+  ]
+}

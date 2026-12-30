@@ -16,11 +16,13 @@
   "scripts": {
     "dev": "tsx watch --env-file=.env src/server.ts",
     "start": "tsx --env-file=.env src/server.ts",
-    "migrate": "tsx --env-file=.env src/migrate.ts",
-    "seed": "tsx --env-file=.env src/seed.ts",
+    "migrate": "tsx --env-file=.env src/scripts/migrate.ts",
+    "seed": "tsx --env-file=.env src/scripts/seed.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:reset": "tsx --env-file=.env src/scripts/db-reset.ts",
+    "db:setup": "npm run db:reset && npm run migrate && npm run seed"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.3.1",
